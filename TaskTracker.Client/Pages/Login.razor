@@ -1,0 +1,47 @@
+﻿@page "/login"
+@inject AuthService AuthService
+@inject NavigationManager Navigation
+@using TaskTracker.Shared.DTOs
+
+
+<h3>Вход</h3>
+
+@if (!string.IsNullOrEmpty(ErrorMessage))
+{
+    <div class="alert alert-danger">@ErrorMessage</div>
+}
+
+<EditForm Model="@loginModel" OnValidSubmit="HandleLogin">
+    <DataAnnotationsValidator />
+    <ValidationSummary />
+
+    <div class="mb-3">
+        <label>Имя пользователя</label>
+        <InputText class="form-control" @bind-Value="loginModel.UserName" />
+    </div>
+
+    <div class="mb-3">
+        <label>Пароль</label>
+        <InputText class="form-control" type="password" @bind-Value="loginModel.Password" />
+    </div>
+
+    <button class="btn btn-primary" type="submit">Войти</button>
+</EditForm>
+
+@code {
+    private UserLoginDto loginModel = new();
+    private string? ErrorMessage;
+
+    private async Task HandleLogin()
+    {
+        var success = await AuthService.LoginAsync(loginModel);
+        if (success)
+        {
+            Navigation.NavigateTo("/tasks"); // Перенаправляем на страницу задач
+        }
+        else
+        {
+            ErrorMessage = "Неверный логин или пароль";
+        }
+    }
+}

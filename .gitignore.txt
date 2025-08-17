@@ -1,0 +1,11 @@
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.vcxproj.user
+*.vssscc
+*.vssscc
+*.vssscc
+*.scc
+*.cache
+*.tmp
